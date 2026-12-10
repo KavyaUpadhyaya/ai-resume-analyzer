@@ -1,38 +1,39 @@
 
-const skills = [
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "React",
-    "Node.js"
+const students = [
+    { name: "Arun", marks: 85, age: 22 },
+    { name: "Priya", marks: 92, age: 21 },
+    { name: "Rahul", marks: 65, age: 23 },
+    { name: "Sneha", marks: 78, age: 22 },
+    { name: "Kiran", marks: 95, age: 24 }
 ];
 
-console.log("My skills:");
+console.log("All Students:");
 
-skills.forEach((skill) => {
-    console.log(skill);
+students.forEach(student => {
+    console.log(student.name, student.marks);
 });
 
-const student = {
-    name: "Kavya",
-    qualification: "MCA",
-    city: "Bengaluru",
-    skills: ["JavaScript", "React", "MongoDB"]
-};
+const passedStudents = students.filter(student => student.marks >= 70);
 
-console.log("Student Name:", student.name);
-console.log("Qualification:", student.qualification);
+console.log("\nPassed Students:");
+console.log(passedStudents);
 
-student.email = "kavya@example.com";
+const studentNames = students.map(student => student.name);
 
+console.log("\nStudent Names:");
+console.log(studentNames);
 
-student.city = "Mysuru";
+const totalMarks = students.reduce((total, student) => {
+    return total + student.marks;
+}, 0);
 
-console.log(student);
+const averageMarks = totalMarks / students.length;
 
+console.log("\nTotal Marks:", totalMarks);
+console.log("Average Marks:", averageMarks);
 
-const result = skills.find(
-    (skill) => skill === "React"
-);
+const highestScorer = students.reduce((highest, student) => {
+    return student.marks > highest.marks ? student : highest;
+});
 
-console.log("Found skill:", result);
+console.log("\nHighest Scorer:", highestScorer.name);

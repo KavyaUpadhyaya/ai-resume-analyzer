@@ -1,0 +1,21 @@
+{
+  "name": "ai-resume-analyzer",
+  "version": "1.0.0",
+  "description": "A MERN stack application that uses AI\r to analyze resumes against job descriptions.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KavyaUpadhyaya/ai-resume-analyzer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/KavyaUpadhyaya/ai-resume-analyzer/issues"
+  },
+  "homepage": "https://github.com/KavyaUpadhyaya/ai-resume-analyzer#readme"
+}
