@@ -75,3 +75,35 @@ AI-Resume-Analyzer/
 ## About day 2:-
 
 This is my learning project, and I'm developing it step by step while improving my full-stack development skills.
+
+
+
+
+## Day 3 - Frontend Development
+
+Today I started working on the frontend part of the AI Resume Analyzer.
+
+I created a simple interface where users can upload their resume and enter a job description.
+
+### What I worked on
+
+- Created the basic HTML structure.
+- Added CSS to style the page.
+- Used JavaScript to handle form submissions.
+- Added an option to upload PDF resumes.
+- Displayed the selected file name.
+- Added validation for file type.
+- Added validation for empty job descriptions.
+- Set a minimum character limit for the job description.
+- Tested the form with different inputs.
+
+### Technologies used
+- HTML
+- CSS
+- JavaScript
+
+### Current progress
+
+The basic frontend is working, and the input validations are in place.
+
+Next, I'll work on the backend and PDF text extraction so the application can start analysing resumes.
