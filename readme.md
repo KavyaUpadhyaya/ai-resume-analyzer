@@ -107,3 +107,43 @@ I created a simple interface where users can upload their resume and enter a job
 The basic frontend is working, and the input validations are in place.
 
 Next, I'll work on the backend and PDF text extraction so the application can start analysing resumes.
+
+
+
+## Day 6 - PDF Text Extraction
+
+Today I worked on the PDF resume upload and text extraction part of the project.
+
+### Work Done
+- Installed Multer and pdf-parse packages.
+- Created an API to upload resume PDFs.
+- Added file type validation.
+- Set the maximum file size to 5 MB.
+- Extracted text from the uploaded PDF.
+- Added basic error handling for file uploads.
+
+### API Details
+
+**Method:** POST
+
+**URL:** `/api/resume/extract`
+
+**Request Type:** form-data
+
+| Key | Type |
+|---|---|
+| resume | File |
+
+### Expected Output
+
+The API should return the extracted resume text along with the upload status and total number of pages.
+
+### Technologies Used
+- Node.js
+- Express.js
+- Multer
+- pdf-parse
+
+### Next Task
+Work on matching resume skills with the skills mentioned in a job description.
+
