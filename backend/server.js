@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import multer from "multer";
 import pdfParse from "pdf-parse/lib/pdf-parse.js";
+import { matchSkills } from "./utils/skillExtractor.js";
 
 const app = express();
 const PORT = 5000;
@@ -76,6 +77,50 @@ app.post("/api/resume/extract", upload.single("resume"), async (req, res) => {
         });
     }
 });
+
+
+// Skill matching API
+app.post("/api/skills/match", (req, res) => {
+    try {
+        const { resumeText, jobDescription } = req.body;
+
+        // Validate input
+        if (!resumeText || !jobDescription) {
+            return res.status(400).json({
+                success: false,
+                message: "Resume text and job description are required."
+            });
+        }
+
+        if (
+            typeof resumeText !== "string" ||
+            typeof jobDescription !== "string"
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Both inputs must be text."
+            });
+        }
+
+        // Compare skills
+        const result = matchSkills(resumeText, jobDescription);
+
+        res.status(200).json({
+            success: true,
+            message: "Skill matching completed successfully!",
+            data: result
+        });
+
+    } catch (error) {
+        console.error("Skill matching error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Failed to match skills."
+        });
+    }
+});
+
 
 app.use((err, req, res, next) => {
     if (err instanceof multer.MulterError) {
